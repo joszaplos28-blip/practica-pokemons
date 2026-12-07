@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selección de Personaje</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <main class="contenedor-seleccion">
+    
+    <header class="cabecera-seleccion">
+      <h1>ELIGE TU PERSONAJE</h1>
+      <span class="subtitulo" id="texto-turno">Jugador 1: Selecciona tu Luchador</span>
+    </header>
+
+    <section class="cuerpo-seleccion">
+      
+      <div class="grilla-personajes">
+        <div class="tarjeta-personaje"></div>
+        <div class="tarjeta-personaje"></div>
+        <div class="tarjeta-personaje"></div>
+        <div class="tarjeta-personaje"></div>
+        <div class="tarjeta-personaje"></div>
+        
+        <div class="tarjeta-personaje"></div>
+        <div class="tarjeta-personaje"></div>
+        <div class="tarjeta-personaje"></div>
+        <div class="tarjeta-personaje"></div>
+        <div class="tarjeta-personaje"></div>
+        
+        <div class="tarjeta-personaje"></div>
+        <div class="tarjeta-personaje"></div>
+        <div class="tarjeta-personaje"></div>
+        <div class="tarjeta-personaje"></div>
+        <div class="tarjeta-personaje"></div>
+        
+        <div class="tarjeta-personaje"></div>
+        <div class="tarjeta-personaje"></div>
+        <div class="tarjeta-personaje"></div>
+        <div class="tarjeta-personaje"></div>
+        <div class="tarjeta-personaje"></div>
+      </div>
+
+
+      <aside class="panel-preview">
+
+          <div class="preview-contenedor-imagen">
+
+              <div class="preview-imagen" id="preview-imagen">
+                  <span>Selecciona un Pokémon</span>
+              </div>
+
+              <h2 class="preview-nombre" id="preview-nombre">
+                  Nombre del Pokémon
+              </h2>
+
+          </div>
+
+          <div class="preview-info">
+              <p id="preview-vida"><strong>Vida:</strong> -</p>
+              <p id="preview-tipo"><strong>Tipo:</strong> -</p>
+              <p id="preview-ataque1"><strong>Ataque 1:</strong> -</p>
+              <p id="preview-ataque2"><strong>Ataque 2:</strong> -</p>
+          </div>
+
+          <div class="equipo-actual">
+              <h3>Equipo elegido (<span id="contador-equipo">0</span>/3)</h3>
+              <div id="lista-equipo"></div>
+          </div>
+
+          <button class="boton-confirmar" id="btn-confirmar">AÑADIR AL EQUIPO</button>
+          <button class="boton-confirmar boton-listo" id="btn-listo" style="display: none;">LISTO</button>
+
+      </aside>
+
+
+
+    </section>
+
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>

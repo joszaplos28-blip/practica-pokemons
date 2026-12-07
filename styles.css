@@ -1,0 +1,708 @@
+/* ==========================================
+   VARIABLES Y CONFIGURACIÓN GENERAL
+   ========================================== */
+:root {
+    --bg-negro: #000000;
+    --bg-panel: #050505;
+    --bg-tarjeta: #080808;
+    --bg-input: #111111;
+    --blanco: #ffffff;
+    --gris-texto: #cccccc;
+    --azul-activo: #758cff;
+    --amarillo-vida: #f8ff75;
+    --rojo-ataque: #ff0000;
+    --rojo-borrar: #ff5555;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    width: 100%;
+    min-height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bg-negro);
+    color: var(--blanco);
+    font-family: Arial, sans-serif;
+    padding: 16px;
+}
+
+/* ==========================================
+   1. PANTALLA DE LOGIN
+   ========================================== */
+.contenedor-login {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 32px 28px;
+    background-color: var(--bg-panel);
+    border: 2px solid var(--blanco);
+    border-radius: 8px;
+}
+
+.contenedor-login h1 {
+    text-align: center;
+    font-size: 2rem;
+    letter-spacing: 2px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--blanco);
+}
+
+.campo-login {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.campo-login label {
+    font-size: 1.05rem;
+    font-weight: bold;
+    color: var(--gris-texto);
+}
+
+.campo-login input {
+    width: 100%;
+    padding: 12px 14px;
+    background-color: var(--bg-input);
+    color: var(--blanco);
+    border: 2px solid var(--blanco);
+    border-radius: 5px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.campo-login input:focus {
+    border-color: var(--azul-activo);
+}
+
+.boton-login {
+    width: 100%;
+    margin-top: 6px;
+    padding: 14px;
+    background-color: var(--bg-negro);
+    color: var(--blanco);
+    border: 2px solid var(--blanco);
+    border-radius: 5px;
+    font-size: 1.15rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.boton-login:hover {
+    background-color: var(--blanco);
+    color: var(--bg-negro);
+}
+
+/* ==========================================
+   2. PANTALLA DE SELECCIÓN DE PERSONAJES
+   ========================================== */
+.contenedor-seleccion {
+    width: 100%;
+    height: calc(100dvh - 32px);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+    background-color: var(--bg-negro);
+    border: 2px solid var(--blanco);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.cabecera-seleccion {
+    flex-shrink: 0;
+    text-align: center;
+    padding: 8px;
+    border-bottom: 2px solid var(--blanco);
+}
+
+.cabecera-seleccion h1 {
+    font-size: 2rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.subtitulo {
+    display: block;
+    font-size: 1.25rem;
+    color: var(--gris-texto);
+}
+
+.cuerpo-seleccion {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    display: flex;
+    gap: 10px;
+}
+
+/* Cuadrícula 5x4 */
+.grilla-personajes {
+    flex: 3;
+    min-width: 0;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.tarjeta-personaje {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    padding: 8px;
+    overflow: hidden;
+    background-color: var(--bg-panel);
+    border: 2px solid var(--blanco);
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.tarjeta-personaje img {
+    flex: 1 1 0;
+    width: 100%;
+    height: 0;
+    min-height: 0;
+    max-width: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.tarjeta-personaje p {
+    flex: 0 0 auto;
+    width: 100%;
+    font-size: 1.3rem;
+    font-weight: bold;
+    line-height: 1.2;
+    text-align: center;
+    color: var(--blanco);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 4px 2px;
+}
+
+.tarjeta-personaje:hover {
+    background-color: var(--blanco);
+    transform: scale(1.02);
+}
+
+.tarjeta-personaje:hover p {
+    color: var(--bg-negro);
+}
+
+.tarjeta-personaje.seleccionado {
+    border: 3px solid var(--azul-activo);
+    background-color: #1a1a1a;
+}
+
+.tarjeta-personaje.seleccionado p {
+    color: var(--azul-activo);
+}
+
+/* Panel lateral de vista previa y equipo */
+.panel-preview {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 10px;
+    background-color: var(--bg-panel);
+    border: 2px solid var(--blanco);
+    border-radius: 5px;
+}
+
+.preview-contenedor-imagen {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.preview-imagen {
+    position: relative;
+    flex: 1;
+    min-height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background-color: var(--bg-input);
+    border: 2px solid var(--blanco);
+    border-radius: 4px;
+    color: var(--gris-texto);
+    font-size: 1.25rem;
+}
+
+.preview-imagen img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 15px;
+    object-fit: contain;
+}
+
+.preview-nombre {
+    flex-shrink: 0;
+    width: 100%;
+    padding: 10px 5px;
+    text-align: center;
+    font-size: 1.85rem;
+    font-weight: bold;
+    color: var(--azul-activo);
+    border-bottom: 1px dashed var(--blanco);
+}
+
+.preview-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 1.2rem;
+}
+
+.boton-confirmar {
+    flex-shrink: 0;
+    width: 100%;
+    padding: 14px;
+    background-color: var(--bg-negro);
+    color: var(--blanco);
+    border: 2px solid var(--blanco);
+    border-radius: 5px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.boton-confirmar:hover {
+    background-color: var(--blanco);
+    color: var(--bg-negro);
+}
+
+/* Lista de equipo elegido */
+.equipo-actual {
+    flex-shrink: 0;
+}
+
+.equipo-actual h3 {
+    font-size: 1.1rem;
+    margin-bottom: 6px;
+}
+
+#lista-equipo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.div-equipo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 8px;
+    background-color: var(--bg-input);
+    border: 2px solid var(--blanco);
+    border-radius: 4px;
+    font-size: 1.1rem;
+    transition: border-color 0.2s ease;
+}
+
+.div-equipo:hover {
+    border-color: var(--rojo-borrar);
+}
+
+.div-equipo img {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+}
+
+.div-equipo span {
+    flex: 1;
+}
+
+.div-equipo button {
+    background: transparent;
+    color: var(--rojo-borrar);
+    border: none;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* ==========================================
+   3. PANTALLA DE COMBATE (ARENA)
+   ========================================== */
+.juego {
+    width: 100%;
+    height: calc(100dvh - 32px);
+    min-height: 600px;
+    display: flex;
+    gap: 20px;
+    padding: 16px;
+    background-color: var(--bg-negro);
+    border: 2px solid var(--blanco);
+    border-radius: 8px;
+}
+
+.columna-jugador {
+    flex: 1.3;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 14px;
+}
+
+.columna-centro {
+    flex: 0.85;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 6px;
+}
+
+.contenido-jugador {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.titulo-jugador {
+    text-align: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+/* Luchador activo */
+.pantalla-personaje-activo {
+    flex: 1;
+    min-height: 180px;
+    border: 2px solid var(--blanco);
+    border-radius: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bg-tarjeta);
+    padding: 16px;
+    overflow: hidden;
+}
+
+.pantalla-personaje-activo img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* 3 Pokémon del equipo en combate */
+.seleccion-personaje {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    height: 112px;
+    flex-shrink: 0;
+}
+
+.escoger-personaje {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    border: 2px solid var(--blanco);
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    padding: 8px;
+    font-size: 0.9rem;
+    background-color: var(--bg-tarjeta);
+    cursor: pointer;
+    overflow: hidden;
+    transition: border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.escoger-personaje img {
+    max-width: 100%;
+    max-height: 56px;
+    object-fit: contain;
+}
+
+.escoger-personaje.activo-luchador {
+    border-color: var(--azul-activo);
+}
+
+.escoger-personaje.debilitado,
+.escoger-personaje.muerto {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Barra de vida vertical */
+.contenedor-vida {
+    height: 100%;
+    min-height: 0;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.barra-vida {
+    width: 26px;
+    flex: 1;
+    min-height: 0;
+    background-color: #1a1a1a;
+    border: 2px solid var(--blanco);
+    border-radius: 6px;
+    display: flex;
+    align-items: flex-end;
+    padding: 3px;
+}
+
+.vida-relleno {
+    width: 100%;
+    background-color: var(--amarillo-vida);
+    border-radius: 3px;
+    transition: height 0.3s ease;
+}
+
+.numero-vida {
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: var(--amarillo-vida);
+    line-height: 1;
+}
+
+/* Centro: registro, selector de ataques y botón atacar */
+.registro-partida {
+    flex: 1;
+    min-height: 0;
+    border: 2px solid var(--blanco);
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background-color: var(--bg-tarjeta);
+    padding: 14px;
+    text-align: center;
+}
+
+.pantalla-registro-partida {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    border: 2px solid var(--blanco);
+    border-radius: 4px;
+    background-color: var(--bg-negro);
+    padding: 12px;
+    overflow-y: auto;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.selector-ataques {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.boton-ataque {
+    flex: 1;
+    padding: 10px 8px;
+    background-color: var(--bg-input);
+    color: var(--blanco);
+    border: 2px solid var(--blanco);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.boton-ataque.elegido {
+    border-color: var(--amarillo-vida);
+    color: var(--amarillo-vida);
+}
+
+.acciones {
+    height: 70px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.boton-atacar {
+    width: 80%;
+    height: 100%;
+    background-color: var(--bg-negro);
+    color: var(--blanco);
+    border: 2px solid var(--rojo-ataque);
+    border-radius: 40px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.boton-atacar:hover {
+    background-color: var(--rojo-ataque);
+    color: var(--blanco);
+}
+
+/* ==========================================
+   4. RESPONSIVE (PANTALLAS PEQUEÑAS)
+   ========================================== */
+@media (max-width: 950px) {
+    body {
+        padding: 10px;
+        align-items: stretch;
+    }
+
+    /* Login móvil */
+    .contenedor-login {
+        margin: auto;
+        padding: 24px 18px;
+    }
+
+    /* Selección móvil */
+    .contenedor-seleccion {
+        height: auto;
+        min-height: 100%;
+        padding: 6px;
+        gap: 6px;
+    }
+
+    .cuerpo-seleccion {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .grilla-personajes {
+        gap: 4px;
+        min-height: 320px;
+    }
+
+    .tarjeta-personaje {
+        padding: 4px;
+        gap: 3px;
+    }
+
+    .tarjeta-personaje p {
+        font-size: 0.8rem;
+    }
+
+    .panel-preview {
+        padding: 8px;
+        gap: 8px;
+    }
+
+    .preview-nombre {
+        font-size: 1.3rem;
+    }
+
+    .preview-info {
+        font-size: 0.95rem;
+    }
+
+    .boton-confirmar {
+        padding: 10px;
+        font-size: 1rem;
+    }
+
+    /* Combate móvil */
+    .juego {
+        height: auto;
+        min-height: 100%;
+        flex-direction: column;
+        gap: 14px;
+        padding: 12px;
+    }
+
+    .columna-jugador,
+    .columna-centro {
+        flex: none;
+    }
+
+    .seleccion-personaje {
+        gap: 8px;
+        height: 96px;
+    }
+
+    .pantalla-personaje-activo {
+        height: 220px;
+        flex: none;
+    }
+
+    .barra-vida {
+        height: auto;
+    }
+
+    .registro-partida {
+        height: 240px;
+        flex: none;
+    }
+
+    .acciones {
+        height: 56px;
+    }
+}
+
+.campo-login input::placeholder {
+    color: #666666;
+}
+
+.boton-login:focus-visible {
+    outline: 2px solid var(--azul-activo);
+    outline-offset: 2px;
+}
+
+.boton-login:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.error-login {
+    min-height: 1.2rem;
+    text-align: center;
+    font-size: 0.95rem;
+    color: var(--rojo-borrar);
+}
