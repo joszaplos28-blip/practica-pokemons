@@ -38,7 +38,7 @@ const pokemonArray = [
     let equipoJugador1 = []
     let equipoJugador2 = []
 
-    const juego = "index.html"
+    const juego = "combate.html"
 
 
 

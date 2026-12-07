@@ -1,76 +1,28 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Juego de Cartas / Pokémon</title>
-  <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="juego">
-    <section class="columna-jugador" id="jugador1">
-      <div class="contenido-jugador">
-        <h2 class="titulo-jugador" id="titulo-j1">Jugador 1</h2>
-        
-        <div class="pantalla-personaje-activo" id="activo-j1">
-          <span>Selecciona un Pokémon</span>
+    <form class="contenedor-login" onsubmit="event.preventDefault(); login();">
+        <h1>LOGIN</h1>
+
+        <div class="campo-login">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="jk@gmail.com" required>
         </div>
 
-        <div class="seleccion-personaje" id="equipo-j1">
-          <div class="escoger-personaje"></div>
-          <div class="escoger-personaje"></div>
-          <div class="escoger-personaje"></div>
-        </div>
-      </div>
-
-      <div class="contenedor-vida">
-        <div class="barra-vida">
-          <div class="vida-relleno" id="relleno-j1" style="height: 100%;"></div>
-        </div>
-        <span class="numero-vida" id="vida-jugador1">-</span>
-      </div>
-    </section>
-
-    <section class="columna-centro">
-      <div class="registro-partida">
-        <span>REGISTRO DE PARTIDA</span>
-        <div class="pantalla-registro-partida" id="pantalla-registro"></div>
-      </div>
-
-      <div class="selector-ataques">
-        <button type="button" class="boton-ataque" id="btn-ataque1">Ataque 1</button>
-        <button type="button" class="boton-ataque" id="btn-ataque2">Ataque 2</button>
-      </div>
-
-      <div class="acciones">
-        <button type="button" class="boton-atacar" id="btn-atacar">Atacar</button>
-      </div>
-    </section>
-
-    <section class="columna-jugador" id="jugador2">
-      <div class="contenedor-vida">
-        <div class="barra-vida">
-          <div class="vida-relleno" id="relleno-j2" style="height: 100%;"></div>
-        </div>
-        <span class="numero-vida" id="vida-jugador2">-</span>
-      </div>
-
-      <div class="contenido-jugador">
-        <h2 class="titulo-jugador" id="titulo-j2">Jugador 2</h2>
-        
-        <div class="pantalla-personaje-activo" id="activo-j2">
-          <span>Selecciona un Pokémon</span>
+        <div class="campo-login">
+            <label for="clave">Contraseña</label>
+            <input type="password" id="clave" placeholder="123456" required>
         </div>
 
-        <div class="seleccion-personaje" id="equipo-j2">
-          <div class="escoger-personaje"></div>
-          <div class="escoger-personaje"></div>
-          <div class="escoger-personaje"></div>
-        </div>
-      </div>
-    </section>
-  </main>
+        <button type="submit" class="boton-login">ENTRAR</button>
+    </form>
 
-  <script src="main.js"></script>
+    <script src="login.js"></script>
 </body>
 </html>
