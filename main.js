@@ -30,201 +30,201 @@ const pokemonArray = [
 ];
 
 
-    if (document.getElementById("btn-confirmar")) {
-    let pokemonsArray = []
-    let pokemonActual = null
+if (document.getElementById("btn-confirmar")) {
+let pokemonsArray = []
+let pokemonActual = null
 
-    let turno = 1
-    let equipoJugador1 = []
-    let equipoJugador2 = []
+let turno = 1
+let equipoJugador1 = []
+let equipoJugador2 = []
 
-    const juego = "combate.html"
+const juego = "combate.html"
 
 
 
-    async function cargar_pokemons() {
-        const url = "https://nskosgghsmwutjxqgcsl.supabase.co/rest/v1/pokemon?select=*";
-        const options = {
-            method: "GET",
-            headers: {
-                apikey: "sb_publishable_DvZZEktb9uhjaKMoiUadAg_cO5l0IUw",
-                Authorization: "Bearer " + (sessionStorage.getItem("token") || "sb_publishable_DvZZEktb9uhjaKMoiUadAg_cO5l0IUw")
+async function cargar_pokemons() {
+    const url = "https://nskosgghsmwutjxqgcsl.supabase.co/rest/v1/pokemon?select=*";
+    const options = {
+        method: "GET",
+        headers: {
+            apikey: "sb_publishable_DvZZEktb9uhjaKMoiUadAg_cO5l0IUw",
+            Authorization: "Bearer " + (sessionStorage.getItem("token") || "sb_publishable_DvZZEktb9uhjaKMoiUadAg_cO5l0IUw")
+        }
+    };
+
+    const res = await fetch(url, options);
+    const data = await res.json();
+
+    if (res.status === 200) {
+        pokemonsArray = data;
+        pintar_pokemons()
+        actualizar_pantalla_turno()
+    }
+    else {
+        alert("No se han podido cargar los pokemons");
+    }
+}
+
+
+function pintar_pokemons() {
+    let tarjetas = document.getElementsByClassName("tarjeta-personaje")
+
+    for (let i = 0; i < tarjetas.length; i++ ) {
+        if (pokemonsArray[i]) {
+            tarjetas[i].innerHTML = "<img src='" + pokemonsArray[i].img + "'>" + "<p>" + pokemonsArray[i].nombre + "</p>"
+
+            tarjetas[i].onclick = function() {
+                seleccionar_pokemon(pokemonsArray[i], tarjetas[i])
             }
-        };
-
-        const res = await fetch(url, options);
-        const data = await res.json();
-
-        if (res.status === 200) {
-            pokemonsArray = data;
-            pintar_pokemons()
-            actualizar_pantalla_turno()
-        }
-        else {
-            alert("No se han podido cargar los pokemons");
         }
     }
+}
 
 
-    function pintar_pokemons() {
-        let tarjetas = document.getElementsByClassName("tarjeta-personaje")
 
-        for (let i = 0; i < tarjetas.length; i++ ) {
-            if (pokemonsArray[i]) {
-                tarjetas[i].innerHTML = "<img src='" + pokemonsArray[i].img + "'>" + "<p>" + pokemonsArray[i].nombre + "</p>"
-
-                tarjetas[i].onclick = function() {
-                    seleccionar_pokemon(pokemonsArray[i], tarjetas[i])
-                }
-            }
-        }
+function seleccionar_pokemon(pokemon, tarjetaSeleccionada) {
+    pokemonActual = pokemon
+    const tarjetas = document.querySelectorAll(".tarjeta-personaje")
+    for(let i = 0; i < tarjetas.length; i++) {
+        tarjetas[i].classList.remove("seleccionado")
     }
 
+    tarjetaSeleccionada.classList.add("seleccionado")
+
+    document.getElementById("preview-imagen").innerHTML = "<img src='" + pokemon.img + "'>"
+    document.getElementById("preview-nombre").textContent = pokemon.nombre
+
+    document.getElementById("preview-vida").innerHTML = "<strong>Vida:</strong> " + pokemon.vida
+    document.getElementById("preview-tipo").innerHTML = "<strong>Tipo:</strong> " + pokemon.tipo
+    document.getElementById("preview-ataque1").innerHTML = "<strong>Ataque 1:</strong> " + pokemon.ataque1
+    document.getElementById("preview-ataque2").innerHTML = "<strong>Ataque 2:</strong> " + pokemon.ataque2
+}
 
 
-    function seleccionar_pokemon(pokemon, tarjetaSeleccionada) {
-        pokemonActual = pokemon
-        const tarjetas = document.querySelectorAll(".tarjeta-personaje")
-        for(let i = 0; i < tarjetas.length; i++) {
-            tarjetas[i].classList.remove("seleccionado")
-        }
+function obtener_equipo_actual() {
+    if (turno === 1)
+        return equipoJugador1
+    else
+        return equipoJugador2
+}
 
-        tarjetaSeleccionada.classList.add("seleccionado")
 
-        document.getElementById("preview-imagen").innerHTML = "<img src='" + pokemon.img + "'>"
-        document.getElementById("preview-nombre").textContent = pokemon.nombre
+document.getElementById("btn-confirmar").onclick = function () {
+    let equipo = obtener_equipo_actual()
 
-        document.getElementById("preview-vida").innerHTML = "<strong>Vida:</strong> " + pokemon.vida
-        document.getElementById("preview-tipo").innerHTML = "<strong>Tipo:</strong> " + pokemon.tipo
-        document.getElementById("preview-ataque1").innerHTML = "<strong>Ataque 1:</strong> " + pokemon.ataque1
-        document.getElementById("preview-ataque2").innerHTML = "<strong>Ataque 2:</strong> " + pokemon.ataque2
+    if(pokemonActual === null) {
+        alert("Selecciona los Pokemons")
+        return
     }
-
-
-    function obtener_equipo_actual() {
-        if (turno === 1)
-            return equipoJugador1
-        else
-            return equipoJugador2
-    }
-
-
-    document.getElementById("btn-confirmar").onclick = function () {
-        let equipo = obtener_equipo_actual()
-
-        if(pokemonActual === null) {
-            alert("Selecciona los Pokemons")
-            return
-        }
-            
-        if(equipo.length >= 3) {
-            alert("Ya tienes 3 Pokemons elegidos")
-            return
-        }
         
-        let repetido = false
-        for(let i = 0; i < equipo.length; i++) {
-            if(equipo[i].nombre === pokemonActual.nombre) {
-                repetido = true
-            }
+    if(equipo.length >= 3) {
+        alert("Ya tienes 3 Pokemons elegidos")
+        return
+    }
+    
+    let repetido = false
+    for(let i = 0; i < equipo.length; i++) {
+        if(equipo[i].nombre === pokemonActual.nombre) {
+            repetido = true
         }
+    }
 
-        if (repetido) {
-            alert("Ya tienes este Pokémon en tu equipo")
-            return
+    if (repetido) {
+        alert("Ya tienes este Pokémon en tu equipo")
+        return
+    }
+
+    equipo.push(pokemonActual)
+    pintar_equipo()
+}
+
+function pintar_equipo() {
+    let equipo = obtener_equipo_actual()
+    let lista = document.getElementById("lista-equipo")
+    let contador = document.getElementById("contador-equipo")
+    let botonListo = document.getElementById("btn-listo")
+
+    lista.innerHTML = ""
+    contador.textContent = equipo.length
+
+    for(let i = 0; i < equipo.length; i++) {
+        let divEquipo = document.createElement("div")
+        divEquipo.className = "div-equipo"
+        divEquipo.innerHTML = "<img src='" + equipo[i].img + "'> <span>" + equipo[i].nombre + "</span> <button type='button' class='btn-borrar'>X</button>"
+
+        let botonBorrar = divEquipo.querySelector(".btn-borrar")
+        botonBorrar.onclick = function() {
+            borrar_pokemon_equipo(i)
         }
+        lista.appendChild(divEquipo)
+    }
 
-        equipo.push(pokemonActual)
+    if (equipo.length === 3)
+        botonListo.style.display ="block"
+    else
+        botonListo.style.display = "none"
+}
+
+function borrar_pokemon_equipo(indice) {
+    let equipo = obtener_equipo_actual()
+    equipo.splice(indice, 1)
+    pintar_equipo()
+}
+
+document.getElementById("btn-listo").onclick = function() {
+    let equipo = obtener_equipo_actual()
+
+    if (equipo.length < 3) {
+        alert("Debes elegir 3 pokemons")
+        return
+    }
+
+    if (turno === 1) {
+        turno= 2
+        pokemonActual = null
+        limpiar_seccion_visual()
+        actualizar_pantalla_turno()
         pintar_equipo()
     }
+    else {
+        localStorage.setItem("equipoJugador1", JSON.stringify(equipoJugador1))
+        localStorage.setItem("equipoJugador2", JSON.stringify(equipoJugador2))
+        window.location.href = juego
+    }
+}
 
-    function pintar_equipo() {
-        let equipo = obtener_equipo_actual()
-        let lista = document.getElementById("lista-equipo")
-        let contador = document.getElementById("contador-equipo")
-        let botonListo = document.getElementById("btn-listo")
 
-        lista.innerHTML = ""
-        contador.textContent = equipo.length
+function limpiar_seccion_visual() {
+    let tarjetas = document.getElementsByClassName("tarjeta-personaje")
+    for(let i = 0; i < tarjetas.length; i++) {
+        tarjetas[i].classList.remove("seleccionado")
+    }
+    document.getElementById("preview-imagen").innerHTML = "<span>Selecciona un Pokémon</span>"
+    document.getElementById("preview-nombre").textContent = "Nombre del Pokémon"
+    document.getElementById("preview-vida").innerHTML = "<strong>Vida:</strong> -"
+    document.getElementById("preview-tipo").innerHTML = "<strong>Tipo:</strong> -"
+    document.getElementById("preview-ataque1").innerHTML = "<strong>Ataque 1:</strong> -";
+    document.getElementById("preview-ataque2").innerHTML = "<strong>Ataque 2:</strong> -";
+}
 
-        for(let i = 0; i < equipo.length; i++) {
-            let divEquipo = document.createElement("div")
-            divEquipo.className = "div-equipo"
-            divEquipo.innerHTML = "<img src='" + equipo[i].img + "'> <span>" + equipo[i].nombre + "</span> <button type='button' class='btn-borrar'>X</button>"
+function actualizar_pantalla_turno() {
+    let textoTurno = document.getElementById("texto-turno")
+    let botonListo = document.getElementById("btn-listo")
 
-            let botonBorrar = divEquipo.querySelector(".btn-borrar")
-            botonBorrar.onclick = function() {
-                borrar_pokemon_equipo(i)
-            }
-            lista.appendChild(divEquipo)
-        }
-
-        if (equipo.length === 3)
-            botonListo.style.display ="block"
-        else
-            botonListo.style.display = "none"
+    if(turno === 1) {
+        textoTurno.textContent = "Jugador 1: Elige tu 3 Luchadores"
+        botonListo.textContent = "LISTO"
+    }
+    else {
+        textoTurno.textContent = "Jugador 2: Elige a tus 3 Luchadores"
+        botonListo.textContent = "LISTO"
     }
 
-    function borrar_pokemon_equipo(indice) {
-        let equipo = obtener_equipo_actual()
-        equipo.splice(indice, 1)
-        pintar_equipo()
-    }
+}
 
-    document.getElementById("btn-listo").onclick = function() {
-        let equipo = obtener_equipo_actual()
-
-        if (equipo.length < 3) {
-            alert("Debes elegir 3 pokemons")
-            return
-        }
-
-        if (turno === 1) {
-            turno= 2
-            pokemonActual = null
-            limpiar_seccion_visual()
-            actualizar_pantalla_turno()
-            pintar_equipo()
-        }
-        else {
-            localStorage.setItem("equipoJugador1", JSON.stringify(equipoJugador1))
-            localStorage.setItem("equipoJugador2", JSON.stringify(equipoJugador2))
-            window.location.href = juego
-        }
-    }
-
-
-    function limpiar_seccion_visual() {
-        let tarjetas = document.getElementsByClassName("tarjeta-personaje")
-        for(let i = 0; i < tarjetas.length; i++) {
-            tarjetas[i].classList.remove("seleccionado")
-        }
-        document.getElementById("preview-imagen").innerHTML = "<span>Selecciona un Pokémon</span>"
-        document.getElementById("preview-nombre").textContent = "Nombre del Pokémon"
-        document.getElementById("preview-vida").innerHTML = "<strong>Vida:</strong> -"
-        document.getElementById("preview-tipo").innerHTML = "<strong>Tipo:</strong> -"
-        document.getElementById("preview-ataque1").innerHTML = "<strong>Ataque 1:</strong> -";
-        document.getElementById("preview-ataque2").innerHTML = "<strong>Ataque 2:</strong> -";
-    }
-
-    function actualizar_pantalla_turno() {
-        let textoTurno = document.getElementById("texto-turno")
-        let botonListo = document.getElementById("btn-listo")
-
-        if(turno === 1) {
-            textoTurno.textContent = "Jugador 1: Elige tu 3 Luchadores"
-            botonListo.textContent = "LISTO"
-        }
-        else {
-            textoTurno.textContent = "Jugador 2: Elige a tus 3 Luchadores"
-            botonListo.textContent = "LISTO"
-        }
-
-    }
-
-    localStorage.removeItem("equipoJugador1")
-    localStorage.removeItem("equipoJugador2")
-    cargar_pokemons()
+localStorage.removeItem("equipoJugador1")
+localStorage.removeItem("equipoJugador2")
+cargar_pokemons()
 }
 
 
